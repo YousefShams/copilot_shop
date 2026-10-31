@@ -22,4 +22,15 @@ class AppStrings {
 
   static const String agentMessageHint = 'Type your message...';
   static const String agentMessageHintSecondary = 'Talk to your agent';
+
+  static const String speechTapToSpeak = 'Tap to start speaking';
+  static const String speechListening = 'Listening...';
+  static const String speechProcessing = 'Processing speech...';
+  static const String speechUnavailable = 'Speech recognition unavailable';
+  static const String speechPermissionDenied =
+      'Microphone access is required for speech input. Enable it in Settings.';
+  static const String speechNoConnection =
+      'Speech recognition needs a network connection';
+  static const String speechNoSpeechDetected = 'No speech detected';
+  static const String speechErrorGeneric = 'Speech recognition failed';
 }
