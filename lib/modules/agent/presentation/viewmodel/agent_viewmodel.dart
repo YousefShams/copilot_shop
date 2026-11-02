@@ -8,7 +8,7 @@ class AgentViewmodel extends Cubit<AgentState> {
   int _requestId = 0;
 
   AgentViewmodel({required this.sendAiRequestUsecase})
-    : super(AgentInitial(chatMessages: []));  
+    : super(AgentInitial(chatMessages: []));
 
   Future<void> sendMessage(String userMessage, {String? appContext}) async {
     if (isClosed || state is AgentLoading) return;
@@ -18,10 +18,7 @@ class AgentViewmodel extends Cubit<AgentState> {
     final newChatHistory = state.chatMessages + [ChatMessage.user(userMessage)];
 
     emit(AgentLoading(chatMessages: newChatHistory));
-    final result = await sendAiRequestUsecase.call(
-      newChatHistory,
-      appContext: appContext,
-    );
+    final result = await sendAiRequestUsecase.call(newChatHistory);
     if (isClosed || requestId != _requestId) return;
 
     result.fold(
