@@ -14,7 +14,7 @@ final class SearchProductsParams {
       key: 'query',
       value: FunctionParameterValue(
         type: FunctionParameterType.string,
-        description: 'Words to match against product names and descriptions.',
+        description: 'Words to match against product names, descriptions, and keywords.',
       ),
     );
   }

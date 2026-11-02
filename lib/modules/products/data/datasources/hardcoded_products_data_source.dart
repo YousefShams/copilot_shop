@@ -14,6 +14,14 @@ class HardcodedProductsDataSource {
       price: 129.99,
       currencyCode: 'USD',
       icon: ProductIcon.headphones,
+      similarKeywords: [
+        'headphones',
+        'earbuds',
+        'audio',
+        'music',
+        'wireless',
+        'over-ear',
+      ],
     ),
     Product(
       id: 'nova-smartwatch',
@@ -23,6 +31,14 @@ class HardcodedProductsDataSource {
       price: 89.50,
       currencyCode: 'USD',
       icon: ProductIcon.watch,
+      similarKeywords: [
+        'watch',
+        'smartwatch',
+        'wearable',
+        'fitness',
+        'notifications',
+        'activity',
+      ],
     ),
     Product(
       id: 'everyday-backpack',
@@ -32,6 +48,14 @@ class HardcodedProductsDataSource {
       price: 54.00,
       currencyCode: 'USD',
       icon: ProductIcon.backpack,
+      similarKeywords: [
+        'backpack',
+        'bag',
+        'laptop',
+        'commute',
+        'travel',
+        'school',
+      ],
     ),
     Product(
       id: 'instant-camera',
@@ -41,6 +65,14 @@ class HardcodedProductsDataSource {
       price: 99.95,
       currencyCode: 'USD',
       icon: ProductIcon.camera,
+      similarKeywords: [
+        'camera',
+        'instant',
+        'polaroid',
+        'photos',
+        'photography',
+        'portable',
+      ],
     ),
     Product(
       id: 'desk-lamp',
@@ -50,6 +82,7 @@ class HardcodedProductsDataSource {
       price: 39.00,
       currencyCode: 'USD',
       icon: ProductIcon.lamp,
+      similarKeywords: ['lamp', 'light', 'desk', 'reading', 'office', 'lighting'],
     ),
     Product(
       id: 'mechanical-keyboard',
@@ -59,6 +92,14 @@ class HardcodedProductsDataSource {
       price: 74.99,
       currencyCode: 'USD',
       icon: ProductIcon.keyboard,
+      similarKeywords: [
+        'keyboard',
+        'mechanical',
+        'typing',
+        'desktop',
+        'keys',
+        'pc',
+      ],
     ),
     Product(
       id: 'pixel-phone',
@@ -68,6 +109,14 @@ class HardcodedProductsDataSource {
       price: 699.00,
       currencyCode: 'USD',
       icon: ProductIcon.phone,
+      similarKeywords: [
+        'phone',
+        'smartphone',
+        'mobile',
+        'android',
+        'cell',
+        'handset',
+      ],
     ),
     Product(
       id: 'slate-tablet',
@@ -76,6 +125,14 @@ class HardcodedProductsDataSource {
       price: 349.00,
       currencyCode: 'USD',
       icon: ProductIcon.tablet,
+      similarKeywords: [
+        'tablet',
+        'ipad',
+        'slate',
+        'e-reader',
+        'portable',
+        'screen',
+      ],
     ),
     Product(
       id: 'orbit-speaker',
@@ -85,6 +142,14 @@ class HardcodedProductsDataSource {
       price: 59.99,
       currencyCode: 'USD',
       icon: ProductIcon.speaker,
+      similarKeywords: [
+        'speaker',
+        'bluetooth',
+        'audio',
+        'music',
+        'portable',
+        'sound',
+      ],
     ),
     Product(
       id: 'studio-monitor',
@@ -94,6 +159,14 @@ class HardcodedProductsDataSource {
       price: 279.00,
       currencyCode: 'USD',
       icon: ProductIcon.monitor,
+      similarKeywords: [
+        'monitor',
+        'display',
+        'screen',
+        '27 inch',
+        'desktop',
+        'computer',
+      ],
     ),
     Product(
       id: 'precision-mouse',
@@ -103,6 +176,7 @@ class HardcodedProductsDataSource {
       price: 34.99,
       currencyCode: 'USD',
       icon: ProductIcon.mouse,
+      similarKeywords: ['mouse', 'wireless', 'trackpad', 'pointer', 'desk', 'pc'],
     ),
     Product(
       id: 'fast-charger',
@@ -112,6 +186,14 @@ class HardcodedProductsDataSource {
       price: 24.99,
       currencyCode: 'USD',
       icon: ProductIcon.charger,
+      similarKeywords: [
+        'charger',
+        'usb-c',
+        'charging',
+        'power adapter',
+        'wall plug',
+        'fast charge',
+      ],
     ),
     Product(
       id: 'ceramic-coffee-set',
@@ -121,6 +203,7 @@ class HardcodedProductsDataSource {
       price: 28.00,
       currencyCode: 'USD',
       icon: ProductIcon.coffee,
+      similarKeywords: ['mug', 'coffee', 'tea', 'cup', 'ceramic', 'kitchen'],
     ),
     Product(
       id: 'trail-running-shoes',
@@ -130,6 +213,14 @@ class HardcodedProductsDataSource {
       price: 94.00,
       currencyCode: 'USD',
       icon: ProductIcon.running,
+      similarKeywords: [
+        'shoes',
+        'running',
+        'trail',
+        'sneakers',
+        'hiking',
+        'athletic',
+      ],
     ),
     Product(
       id: 'classic-sunglasses',
@@ -139,6 +230,14 @@ class HardcodedProductsDataSource {
       price: 49.00,
       currencyCode: 'USD',
       icon: ProductIcon.sunglasses,
+      similarKeywords: [
+        'sunglasses',
+        'shades',
+        'eyewear',
+        'polarized',
+        'sun',
+        'glasses',
+      ],
     ),
     Product(
       id: 'canvas-tote',
@@ -148,6 +247,14 @@ class HardcodedProductsDataSource {
       price: 22.00,
       currencyCode: 'USD',
       icon: ProductIcon.toteBag,
+      similarKeywords: [
+        'tote',
+        'bag',
+        'canvas',
+        'shopping',
+        'reusable',
+        'grocery',
+      ],
     ),
     Product(
       id: 'leather-wallet',
@@ -157,6 +264,14 @@ class HardcodedProductsDataSource {
       price: 42.00,
       currencyCode: 'USD',
       icon: ProductIcon.wallet,
+      similarKeywords: [
+        'wallet',
+        'leather',
+        'cards',
+        'money',
+        'purse',
+        'slim',
+      ],
     ),
     Product(
       id: 'hardcover-journal',
@@ -166,6 +281,14 @@ class HardcodedProductsDataSource {
       price: 16.50,
       currencyCode: 'USD',
       icon: ProductIcon.journal,
+      similarKeywords: [
+        'journal',
+        'notebook',
+        'diary',
+        'writing',
+        'notes',
+        'planner',
+      ],
     ),
     Product(
       id: 'streaming-stick',
@@ -175,6 +298,14 @@ class HardcodedProductsDataSource {
       price: 39.99,
       currencyCode: 'USD',
       icon: ProductIcon.streaming,
+      similarKeywords: [
+        'streaming',
+        'tv',
+        'chromecast',
+        'fire stick',
+        'media',
+        'television',
+      ],
     ),
     Product(
       id: 'mesh-router',
@@ -184,6 +315,14 @@ class HardcodedProductsDataSource {
       price: 119.00,
       currencyCode: 'USD',
       icon: ProductIcon.router,
+      similarKeywords: [
+        'router',
+        'wifi',
+        'wi-fi',
+        'network',
+        'internet',
+        'mesh',
+      ],
     ),
     Product(
       id: 'wireless-controller',
@@ -193,6 +332,14 @@ class HardcodedProductsDataSource {
       price: 64.99,
       currencyCode: 'USD',
       icon: ProductIcon.gameController,
+      similarKeywords: [
+        'controller',
+        'gamepad',
+        'gaming',
+        'xbox',
+        'playstation',
+        'joystick',
+      ],
     ),
     Product(
       id: 'yoga-mat',
@@ -202,6 +349,14 @@ class HardcodedProductsDataSource {
       price: 32.00,
       currencyCode: 'USD',
       icon: ProductIcon.yoga,
+      similarKeywords: [
+        'yoga',
+        'mat',
+        'exercise',
+        'fitness',
+        'workout',
+        'stretching',
+      ],
     ),
     Product(
       id: 'steel-water-bottle',
@@ -211,6 +366,14 @@ class HardcodedProductsDataSource {
       price: 26.00,
       currencyCode: 'USD',
       icon: ProductIcon.waterBottle,
+      similarKeywords: [
+        'water bottle',
+        'hydration',
+        'insulated',
+        'flask',
+        'travel',
+        'stainless',
+      ],
     ),
     Product(
       id: 'ceramic-planter',
@@ -220,6 +383,14 @@ class HardcodedProductsDataSource {
       price: 19.00,
       currencyCode: 'USD',
       icon: ProductIcon.planter,
+      similarKeywords: [
+        'planter',
+        'pot',
+        'plant',
+        'ceramic',
+        'indoor',
+        'garden',
+      ],
     ),
     Product(
       id: 'woven-throw',
@@ -229,6 +400,14 @@ class HardcodedProductsDataSource {
       price: 58.00,
       currencyCode: 'USD',
       icon: ProductIcon.blanket,
+      similarKeywords: [
+        'blanket',
+        'throw',
+        'cozy',
+        'sofa',
+        'bedding',
+        'warm',
+      ],
     ),
     Product(
       id: 'travel-umbrella',
@@ -238,6 +417,14 @@ class HardcodedProductsDataSource {
       price: 21.00,
       currencyCode: 'USD',
       icon: ProductIcon.umbrella,
+      similarKeywords: [
+        'umbrella',
+        'rain',
+        'travel',
+        'compact',
+        'weather',
+        'folding',
+      ],
     ),
     Product(
       id: 'desk-organizer',
@@ -247,6 +434,14 @@ class HardcodedProductsDataSource {
       price: 31.00,
       currencyCode: 'USD',
       icon: ProductIcon.organizer,
+      similarKeywords: [
+        'organizer',
+        'desk',
+        'storage',
+        'office',
+        'pens',
+        'wood',
+      ],
     ),
     Product(
       id: 'pocket-power-bank',
@@ -256,6 +451,14 @@ class HardcodedProductsDataSource {
       price: 44.00,
       currencyCode: 'USD',
       icon: ProductIcon.powerBank,
+      similarKeywords: [
+        'power bank',
+        'battery',
+        'portable charger',
+        'backup',
+        'usb',
+        'mobile',
+      ],
     ),
     Product(
       id: 'sunrise-alarm-clock',
@@ -265,6 +468,14 @@ class HardcodedProductsDataSource {
       price: 52.00,
       currencyCode: 'USD',
       icon: ProductIcon.alarmClock,
+      similarKeywords: [
+        'alarm',
+        'clock',
+        'wake up',
+        'bedside',
+        'sunrise',
+        'morning',
+      ],
     ),
     Product(
       id: 'city-bicycle',
@@ -274,6 +485,14 @@ class HardcodedProductsDataSource {
       price: 429.00,
       currencyCode: 'USD',
       icon: ProductIcon.bicycle,
+      similarKeywords: [
+        'bicycle',
+        'bike',
+        'cycling',
+        'commute',
+        'ride',
+        'pedal',
+      ],
     ),
   ];
 }

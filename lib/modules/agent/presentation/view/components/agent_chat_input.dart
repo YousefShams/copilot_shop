@@ -1,13 +1,20 @@
+import 'package:ai_operator_app/shared/components/speech_mic_icon_button.dart';
 import 'package:ai_operator_app/shared/constants/app_strings.dart';
+import 'package:ai_operator_app/shared/speech/speech_text_input_controller.dart';
 import 'package:ai_operator_app/shared/theme/app_colors.dart';
 import 'package:ai_operator_app/shared/theme/app_sizes.dart';
 import 'package:ai_operator_app/shared/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 class AgentChatInput extends StatefulWidget {
-  final Function(String) onSend;
+  const AgentChatInput({
+    super.key,
+    required this.onSend,
+    required this.isLoading,
+  });
+
+  final void Function(String) onSend;
   final bool isLoading;
-  const AgentChatInput({super.key, required this.onSend, required this.isLoading});
 
   @override
   State<AgentChatInput> createState() => _AgentChatInputState();
@@ -15,10 +22,15 @@ class AgentChatInput extends StatefulWidget {
 
 class _AgentChatInputState extends State<AgentChatInput> {
   final TextEditingController textController = TextEditingController();
+  late final SpeechTextInputController _speechInput;
 
   @override
   void initState() {
     super.initState();
+    _speechInput = SpeechTextInputController(
+      textController: textController,
+      onSpeechStopped: _sendRecognizedMessage,
+    );
     textController.addListener(() {
       setState(() {});
     });
@@ -26,14 +38,30 @@ class _AgentChatInputState extends State<AgentChatInput> {
 
   @override
   void dispose() {
+    _speechInput.dispose();
     textController.dispose();
     super.dispose();
+  }
+
+  void _sendMessage() {
+    final message = textController.text.trim();
+    if (message.isEmpty || widget.isLoading) return;
+    widget.onSend(message);
+    textController.clear();
+  }
+
+  void _sendRecognizedMessage(String message) {
+    if (widget.isLoading || !mounted) return;
+    widget.onSend(message);
+    textController.clear();
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isEnabled = !widget.isLoading && textController.text.trim().isNotEmpty;
+    final inputEnabled = !widget.isLoading;
+    final canSend = inputEnabled && textController.text.trim().isNotEmpty;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -42,8 +70,8 @@ class _AgentChatInputState extends State<AgentChatInput> {
           height: AppSizes.borderWidth,
         ),
         Container(
-          padding: EdgeInsets.all(AppSpacing.sm),
-          margin: EdgeInsets.symmetric(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          margin: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
             vertical: AppSpacing.lg,
           ),
@@ -51,22 +79,34 @@ class _AgentChatInputState extends State<AgentChatInput> {
             borderRadius: BorderRadius.circular(AppSizes.radiusSm),
           ),
           child: TextField(
-            enabled: !widget.isLoading,
+            enabled: inputEnabled,
             controller: textController,
             decoration: InputDecoration(
               hintText: AppStrings.agentMessageHint,
-              suffixIcon: IconButton(
-                onPressed: !isEnabled ? null 
-                : ()  {
-                  widget.onSend(textController.text);
-                  textController.clear();
+              suffixIcon: ValueListenableBuilder<bool>(
+                valueListenable: _speechInput.isListening,
+                builder: (context, isListening, _) {
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SpeechMicIconButton(
+                        isListening: isListening,
+                        enabled: inputEnabled,
+                        iconSize: AppSizes.iconMd,
+                        onPressed: () => _speechInput.toggleListening(context),
+                      ),
+                      IconButton(
+                        onPressed: canSend ? _sendMessage : null,
+                        icon: Icon(
+                          Icons.send,
+                          color: canSend
+                              ? colorScheme.primary
+                              : AppColors.disabled,
+                        ),
+                      ),
+                    ],
+                  );
                 },
-                icon: Icon(
-                  Icons.send, 
-                  color: isEnabled 
-                  ? Theme.of(context).colorScheme.primary 
-                  : AppColors.textDisabled,
-                ),
               ),
             ),
           ),

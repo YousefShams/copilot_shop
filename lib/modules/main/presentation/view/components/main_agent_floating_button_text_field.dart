@@ -1,4 +1,6 @@
+import 'package:ai_operator_app/shared/components/speech_mic_icon_button.dart';
 import 'package:ai_operator_app/shared/constants/app_strings.dart';
+import 'package:ai_operator_app/shared/speech/speech_text_input_controller.dart';
 import 'package:ai_operator_app/shared/theme/app_fonts.dart';
 import 'package:ai_operator_app/shared/theme/app_colors.dart';
 import 'package:ai_operator_app/shared/theme/app_sizes.dart';
@@ -24,11 +26,17 @@ class _MainAgentFloatingButtonTextFieldState
     extends State<MainAgentFloatingButtonTextField> {
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  late final SpeechTextInputController _speechInput;
   bool canSubmit = false;
 
   @override
   void initState() {
     super.initState();
+    _speechInput = SpeechTextInputController(
+      textController: _textController,
+      onSpeechStopped: _submitRecognizedMessage,
+    );
+    _textController.addListener(_syncCanSubmit);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         FocusScope.of(context).requestFocus(_focusNode);
@@ -38,13 +46,30 @@ class _MainAgentFloatingButtonTextFieldState
 
   @override
   void dispose() {
+    _textController.removeListener(_syncCanSubmit);
+    _speechInput.dispose();
     _textController.dispose();
     _focusNode.dispose();
     super.dispose();
   }
 
+  void _syncCanSubmit() {
+    final newCanSubmit = _textController.text.trim().isNotEmpty;
+    if (newCanSubmit != canSubmit) {
+      setState(() {
+        canSubmit = newCanSubmit;
+      });
+    }
+  }
+
   void _submit() {
     widget.onSubmitted(_textController.text);
+    widget.onClosed();
+  }
+
+  void _submitRecognizedMessage(String message) {
+    if (!mounted) { return; }
+    widget.onSubmitted(message);
     widget.onClosed();
   }
 
@@ -65,9 +90,13 @@ class _MainAgentFloatingButtonTextFieldState
     );
 
     final iconSlotConstraints = BoxConstraints(
-      minWidth: iconButtonSize, maxWidth: iconButtonSize,
-      minHeight: iconButtonSize, maxHeight: iconButtonSize,
+      minWidth: iconButtonSize,
+      maxWidth: iconButtonSize,
+      minHeight: iconButtonSize,
+      maxHeight: iconButtonSize,
     );
+
+    final suffixActionsWidth = iconButtonSize * 2;
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.6,
@@ -75,14 +104,6 @@ class _MainAgentFloatingButtonTextFieldState
         controller: _textController,
         focusNode: _focusNode,
         style: fieldTextStyle,
-        onChanged: (text) {
-          final newCanSubmit = text.trim().isNotEmpty;
-          if(newCanSubmit != canSubmit) {
-            setState(() {
-              canSubmit = newCanSubmit;
-            });
-          }
-        },
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           isDense: true,
@@ -92,16 +113,44 @@ class _MainAgentFloatingButtonTextFieldState
             borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           ),
           prefixIconConstraints: iconSlotConstraints,
-          suffixIconConstraints: iconSlotConstraints,
+          suffixIconConstraints: BoxConstraints(
+            minWidth: suffixActionsWidth,
+            maxWidth: suffixActionsWidth,
+            minHeight: iconButtonSize,
+            maxHeight: iconButtonSize,
+          ),
           prefixIcon: IconButton(
             style: iconButtonStyle,
             onPressed: widget.onClosed,
             icon: Icon(Icons.close, size: iconSize),
           ),
-          suffixIcon: IconButton(
-            style: iconButtonStyle,
-            onPressed: canSubmit ? _submit : null,
-            icon: Icon(Icons.send, color: canSubmit ? AppColors.primary : AppColors.textDisabled, size: iconSize),
+          suffixIcon: ValueListenableBuilder<bool>(
+            valueListenable: _speechInput.isListening,
+            builder: (context, isListening, _) {
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SpeechMicIconButton(
+                    isListening: isListening,
+                    enabled: true,
+                    iconSize: iconSize,
+                    buttonStyle: iconButtonStyle,
+                    onPressed: () => _speechInput.toggleListening(context),
+                  ),
+                  IconButton(
+                    style: iconButtonStyle,
+                    onPressed: canSubmit ? _submit : null,
+                    icon: Icon(
+                      Icons.send,
+                      color: canSubmit
+                          ? AppColors.primary
+                          : AppColors.disabled,
+                      size: iconSize,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

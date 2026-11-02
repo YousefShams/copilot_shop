@@ -62,11 +62,7 @@ class ProductsRepositoryImpl implements ProductsRepository {
       }
       return Right(
         products
-            .where(
-              (product) =>
-                  product.name.toLowerCase().contains(normalizedQuery) ||
-                  product.description.toLowerCase().contains(normalizedQuery),
-            )
+            .where((product) => _matchesQuery(product, normalizedQuery))
             .toList(growable: false),
       );
     } catch (error, stackTrace) {
@@ -87,5 +83,17 @@ class ProductsRepositoryImpl implements ProductsRepository {
       }
       return Left(ProductNotFoundFailure(productId));
     });
+  }
+
+  bool _matchesQuery(Product product, String normalizedQuery) {
+    if (normalizedQuery.isEmpty) return true;
+    if (product.name.toLowerCase().contains(normalizedQuery)) return true;
+    if (product.description.toLowerCase().contains(normalizedQuery)) {
+      return true;
+    }
+    for (final keyword in product.similarKeywords) {
+      if (keyword.toLowerCase().contains(normalizedQuery)) return true;
+    }
+    return false;
   }
 }

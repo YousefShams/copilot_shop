@@ -39,6 +39,7 @@ final class Product {
     required this.price,
     required this.currencyCode,
     required this.icon,
+    this.similarKeywords = const [],
   });
 
   final String id;
@@ -47,6 +48,7 @@ final class Product {
   final double price;
   final String currencyCode;
   final ProductIcon icon;
+  final List<String> similarKeywords;
 
   String get priceLabel => '\$${price.toStringAsFixed(2)} $currencyCode';
 

@@ -47,7 +47,7 @@ final class GetProductsPageParams {
         value: FunctionParameterValue(
           type: FunctionParameterType.string,
           description:
-              'Optional search words to filter names and descriptions.',
+              'Optional search words to filter names, descriptions, and keywords.',
         ),
       ),
       const FunctionParameter(

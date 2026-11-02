@@ -96,8 +96,8 @@ abstract final class AIFunctionsDefinitionsList {
     FunctionDefinition(
       name: AIFunctionName.searchProducts.name,
       description:
-          'Searches product names and descriptions for matching words.'
-          'Sometimes the user may not know the exact product name or description, so you may need to search for similar products with similar keywords.',
+          'Searches product names, descriptions, and catalog keywords for matching words.'
+          'You must always search for similar products with similar keywords if you dont find the exact product.',
       parameters: [SearchProductsParams.toFunctionParameter()],
     ),
     FunctionDefinition(
