@@ -129,11 +129,10 @@ packages:
   flutter_app_copilot:
     dependency: "direct main"
     description:
-      name: flutter_app_copilot
-      sha256: "640cdca81e058d0677176fdd813ae8d31b117a163457e3d15726b4a98014287c"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.2.2"
+      path: "../flutter_ai_operator"
+      relative: true
+    source: path
+    version: "0.2.3"
   flutter_bloc:
     dependency: "direct main"
     description:

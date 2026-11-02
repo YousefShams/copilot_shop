@@ -46,14 +46,14 @@ and the grid renders the current results from state. Selecting a card pushes
 the top-level details route with its product ID, covering the main shell and
 bottom bar. The details page creates a separate ViewModel and presents the
 product icon, name, price, and description or a loading/error state. The AI can
-also push this route with `navigatePush` and a `pathParameters` value for
+also push this route with `pushScreen` and a `pathParameters` value for
 `productId`. Back returns to the Products tab.
 
 ## User flow
 
 1. User opens Products → `loadProducts()` reads the hardcoded catalog → icon cards appear.
 2. User types in Search → `searchProducts()` filters by name or description → matching cards replace the list.
-3. User selects a card or asks the AI to open a product → `navigatePush` passes the product ID as a path parameter → the app pushes `/products/:productId` → details appear.
+3. User selects a card or asks the AI to open a product → `pushScreen` passes the product ID as a path parameter → the app pushes `/products/:productId` → details appear.
 4. If a product ID is unknown → the repository returns `ProductNotFoundFailure` → the page shows an error state and snackbar.
 
 ## Important Files
@@ -79,7 +79,7 @@ also push this route with `navigatePush` and a `pathParameters` value for
 - To add a demo product, add an immutable `Product` to `HardcodedProductsDataSource` and choose a `ProductIcon` handled by the presentation mapping.
 - To change matching behavior, edit `ProductsRepositoryImpl.searchProducts`; an empty query returns the full catalog.
 - To add an AI product operation, update `AIFunctionName`, `AIFunctionsDefinitionsList`, `AiActionHandlerImpl`, and the actions passed by `AppInitializer`.
-- To open a detail page with AI, use `navigatePush` with `location: AppRoutes.productDetails` and `pathParameters: {'productId': id}`.
+- To open a detail page with AI, use `pushScreen` with `location: AppRoutes.productDetails` and `pathParameters: {'productId': id}`.
 - If the catalog moves to a backend, keep the `ProductsRepository` contract and replace the hardcoded data source behind it.
 
 ## Testing

@@ -22,32 +22,6 @@ abstract final class AIFunctionsDefinitionsList {
     AppRoutes.agent,
   ];
 
-  static const _locationParameterValue = FunctionParameterValue(
-    type: FunctionParameterType.string,
-    description: 'App route path to open.',
-    possibleValues: _routePaths,
-  );
-
-  static const _locationParameter = FunctionParameter(
-    key: 'location',
-    value: _locationParameterValue,
-  );
-
-  static const _pathParametersParameter = FunctionParameter(
-    key: 'pathParameters',
-    value: FunctionParameterValue(
-      type: FunctionParameterType.object,
-      description:
-          'String values for placeholders in location, keyed by placeholder name.',
-      additionalProperties: FunctionParameterValue(
-        type: FunctionParameterType.string,
-        description: 'Value for one route placeholder.',
-      ),
-    ),
-  );
-
-  static const _navigationOptionalParameters = ['pathParameters'];
-
   static final List<FunctionDefinition> all = [
     FunctionDefinition(
       name: AIFunctionName.getProfileName.name,
@@ -121,29 +95,7 @@ abstract final class AIFunctionsDefinitionsList {
       description: 'Returns details for one product by its ID.',
       parameters: [GetProductDetailsParams.toFunctionParameter()],
     ),
-    FunctionDefinition(
-      name: AIFunctionName.navigateGo.name,
-      description:
-          'Navigates to a route using go (replaces the current route).',
-      parameters: [_locationParameter, _pathParametersParameter],
-      optionalParameters: _navigationOptionalParameters,
-    ),
-    FunctionDefinition(
-      name: AIFunctionName.navigatePush.name,
-      description: 'Pushes a route onto the navigation stack.',
-      parameters: [_locationParameter, _pathParametersParameter],
-      optionalParameters: _navigationOptionalParameters,
-    ),
-    FunctionDefinition(
-      name: AIFunctionName.navigateReplace.name,
-      description: 'Replaces the top route on the navigation stack.',
-      parameters: [_locationParameter, _pathParametersParameter],
-      optionalParameters: _navigationOptionalParameters,
-    ),
-    FunctionDefinition(
-      name: AIFunctionName.navigatePop.name,
-      description: 'Pops the current route off the navigation stack.',
-    ),
+    ...navigationFunctionDefinitions(locations: _routePaths),
   ];
 }
 
@@ -162,11 +114,7 @@ enum AIFunctionName {
   setMeasurementUnit,
   getAllProducts,
   searchProducts,
-  getProductDetails,
-  navigateGo,
-  navigatePush,
-  navigateReplace,
-  navigatePop;
+  getProductDetails;
 
   static AIFunctionName? tryParse(String name) {
     for (final function in values) {
@@ -193,9 +141,5 @@ extension AIFunctionNameExtension on AIFunctionName {
     AIFunctionName.getAllProducts => 'getAllProducts',
     AIFunctionName.searchProducts => 'searchProducts',
     AIFunctionName.getProductDetails => 'getProductDetails',
-    AIFunctionName.navigateGo => 'navigateGo',
-    AIFunctionName.navigatePush => 'navigatePush',
-    AIFunctionName.navigateReplace => 'navigateReplace',
-    AIFunctionName.navigatePop => 'navigatePop',
   };
 }
