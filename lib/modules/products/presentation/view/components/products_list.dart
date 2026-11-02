@@ -5,15 +5,48 @@ import 'package:ai_operator_app/shared/theme/app_sizes.dart';
 import 'package:ai_operator_app/shared/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 
-class ProductsList extends StatelessWidget {
+class ProductsList extends StatefulWidget {
   const ProductsList({
     required this.state,
     required this.onProductSelected,
+    required this.onLoadMore,
     super.key,
   });
 
   final ProductsState state;
   final ValueChanged<String> onProductSelected;
+  final VoidCallback onLoadMore;
+
+  @override
+  State<ProductsList> createState() => _ProductsListState();
+}
+
+class _ProductsListState extends State<ProductsList> {
+  final _scrollController = ScrollController();
+
+  ProductsState get state => widget.state;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - AppSizes.productCardHeight) {
+      widget.onLoadMore();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +72,11 @@ class ProductsList extends StatelessWidget {
       );
     }
 
+    final showLoadMoreIndicator = state.hasMore && state.isLoadingMore;
+    final itemCount = state.products.length + (showLoadMoreIndicator ? 1 : 0);
+
     return GridView.builder(
+      controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.defaultHorizontalPadding,
         AppSpacing.none,
@@ -52,14 +89,35 @@ class ProductsList extends StatelessWidget {
         crossAxisSpacing: AppSpacing.md,
         mainAxisSpacing: AppSpacing.md,
       ),
-      itemCount: state.products.length,
+      itemCount: itemCount,
       itemBuilder: (context, index) {
+        if (index >= state.products.length) {
+          return const _LoadMoreTile();
+        }
         final product = state.products[index];
         return ProductCard(
           product: product,
-          onTap: () => onProductSelected(product.id),
+          onTap: () => widget.onProductSelected(product.id),
         );
       },
+    );
+  }
+}
+
+class _LoadMoreTile extends StatelessWidget {
+  const _LoadMoreTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(AppSpacing.md),
+        child: SizedBox(
+          width: AppSizes.iconLg,
+          height: AppSizes.iconLg,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      ),
     );
   }
 }

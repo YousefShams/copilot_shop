@@ -21,7 +21,8 @@ import 'package:ai_operator_app/modules/settings/domain/usecases/set_measurement
 import 'package:ai_operator_app/modules/settings/domain/usecases/set_notifications_enabled_usecase.dart';
 import 'package:ai_operator_app/modules/products/domain/models/get_product_details_params.dart';
 import 'package:ai_operator_app/modules/products/domain/models/search_products_params.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/get_all_products_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/models/get_products_page_params.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_products_page_usecase.dart';
 import 'package:ai_operator_app/modules/products/domain/usecases/get_product_details_usecase.dart';
 import 'package:ai_operator_app/modules/products/domain/usecases/search_products_usecase.dart';
 import 'package:ai_operator_app/shared/ai/ai_functions_definitions_list.dart';
@@ -105,9 +106,9 @@ class AiActionHandlerImpl extends AiActionHandler {
           _action<SetMeasurementUnitUseCase>(),
           SetMeasurementUnitParams.fromJson(args),
         ),
-        AIFunctionName.getAllProducts => _run(
-          _action<GetAllProductsUseCase>(),
-          const NoParams(),
+        AIFunctionName.getProductsPage => _run(
+          _action<GetProductsPageUseCase>(),
+          GetProductsPageParams.fromJson(args),
         ),
         AIFunctionName.searchProducts => _run(
           _action<SearchProductsUseCase>(),

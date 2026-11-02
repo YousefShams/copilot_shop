@@ -10,7 +10,7 @@ persisted or fetched from a network.
 
 - Products tab: `lib/modules/products/presentation/view/products_page.dart`
 - Product detail route: `/products/:productId`
-- AI tools: `getAllProducts`, `searchProducts`, `getProductDetails`, and the generic navigation actions.
+- AI tools: `getProductsPage`, `searchProducts`, `getProductDetails`, and the generic navigation actions.
 
 ## ViewModel
 
@@ -27,13 +27,14 @@ class ProductDetailsViewModel {
 }
 ```
 
-- `loadProducts()` — Loads the complete local catalog. This is called when the Products page is created and when the search field is cleared.
-- `searchProducts()` — Loads products whose names or descriptions contain the query. This is called as the user types in the search field.
+- `loadProducts()` — Loads the first page (10 items) of the catalog. Called when the Products page is created and when the search field is cleared.
+- `searchProducts()` — Resets to page 0 and loads the first page of matches for the query. Called as the user types in the search field.
+- `loadMore()` — Appends the next page when the user scrolls near the end of the grid.
 - `loadProduct()` — Loads one product by ID and publishes a not-found failure when there is no match. This is called when the details route is created.
 
 ### State
 
-- `ProductsState` owns the current product list, search query, loading flag, and optional failure for the list page.
+- `ProductsState` owns the loaded product list, total match count, current page index, search query, initial/more loading flags, and optional failure for the list page.
 - `ProductDetailsState` owns the selected product, loading flag, and optional failure for the details page.
 - ViewModels use a request ID for list searches so an older result cannot replace a newer query result.
 
@@ -51,8 +52,8 @@ also push this route with `pushScreen` and a `pathParameters` value for
 
 ## User flow
 
-1. User opens Products → `loadProducts()` reads the hardcoded catalog → icon cards appear.
-2. User types in Search → `searchProducts()` filters by name or description → matching cards replace the list.
+1. User opens Products → `loadProducts()` reads the first 10 catalog items → icon cards appear; scrolling loads more pages of 10.
+2. User types in Search → `searchProducts()` resets pagination and loads the first page of matches.
 3. User selects a card or asks the AI to open a product → `pushScreen` passes the product ID as a path parameter → the app pushes `/products/:productId` → details appear.
 4. If a product ID is unknown → the repository returns `ProductNotFoundFailure` → the page shows an error state and snackbar.
 

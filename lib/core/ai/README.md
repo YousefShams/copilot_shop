@@ -60,7 +60,7 @@ steps of a request in which the model navigates.
 - App actions are declared in `shared/ai/ai_functions_definitions_list.dart`,
   dispatched by `core/action_handler/ai_action_handler_impl.dart`, and
   registered by `core/initializer/app_initializer.dart`. Product actions expose
-  the hardcoded catalog through `getAllProducts`, `searchProducts`, and
+  the hardcoded catalog through `getProductsPage`, `searchProducts`, and
   `getProductDetails`; AI navigation can open the `/products` tab. Profile and
   settings actions also expose get/set functions for email, date of birth,
   notification preference, and measurement unit. Navigation functions accept

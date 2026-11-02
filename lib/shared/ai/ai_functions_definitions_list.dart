@@ -7,6 +7,7 @@ import 'package:ai_operator_app/modules/settings/domain/models/set_dark_mode_par
 import 'package:ai_operator_app/modules/settings/domain/models/set_measurement_unit_params.dart';
 import 'package:ai_operator_app/modules/settings/domain/models/set_notifications_enabled_params.dart';
 import 'package:ai_operator_app/modules/products/domain/models/get_product_details_params.dart';
+import 'package:ai_operator_app/modules/products/domain/models/get_products_page_params.dart';
 import 'package:ai_operator_app/modules/products/domain/models/search_products_params.dart';
 
 /// Registry of Gemini function definitions for every [AiExecutableAction] use case.
@@ -81,13 +82,22 @@ abstract final class AIFunctionsDefinitionsList {
       parameters: [SetMeasurementUnitParams.toFunctionParameter()],
     ),
     FunctionDefinition(
-      name: AIFunctionName.getAllProducts.name,
-      description: 'Returns every product in the local demo catalog.',
+      name: AIFunctionName.getProductsPage.name,
+      description:
+          'Returns one page of products from the catalog. Start with '
+          'pageIndex 0 and request the next page while the result says '
+          'hasMore is true.',
+      parameters: GetProductsPageParams.toFunctionParameters(),
+      optionalParameters: [
+        GetProductsPageParams.queryKey,
+        GetProductsPageParams.pageSizeKey,
+      ],
     ),
     FunctionDefinition(
       name: AIFunctionName.searchProducts.name,
       description:
-          'Searches product names and descriptions for matching words.',
+          'Searches product names and descriptions for matching words.'
+          'Sometimes the user may not know the exact product name or description, so you may need to search for similar products with similar keywords.',
       parameters: [SearchProductsParams.toFunctionParameter()],
     ),
     FunctionDefinition(
@@ -112,7 +122,7 @@ enum AIFunctionName {
   setNotificationsEnabled,
   getMeasurementUnit,
   setMeasurementUnit,
-  getAllProducts,
+  getProductsPage,
   searchProducts,
   getProductDetails;
 
@@ -138,7 +148,7 @@ extension AIFunctionNameExtension on AIFunctionName {
     AIFunctionName.setNotificationsEnabled => 'setNotificationsEnabled',
     AIFunctionName.getMeasurementUnit => 'getMeasurementUnit',
     AIFunctionName.setMeasurementUnit => 'setMeasurementUnit',
-    AIFunctionName.getAllProducts => 'getAllProducts',
+    AIFunctionName.getProductsPage => 'getProductsPage',
     AIFunctionName.searchProducts => 'searchProducts',
     AIFunctionName.getProductDetails => 'getProductDetails',
   };

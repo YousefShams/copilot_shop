@@ -19,8 +19,8 @@ import 'package:ai_operator_app/modules/settings/domain/usecases/set_notificatio
 import 'package:ai_operator_app/modules/products/data/datasources/hardcoded_products_data_source.dart';
 import 'package:ai_operator_app/modules/products/data/repositories/products_repository_impl.dart';
 import 'package:ai_operator_app/modules/products/domain/repositories/products_repository.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/get_all_products_usecase.dart';
 import 'package:ai_operator_app/modules/products/domain/usecases/get_product_details_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_products_page_usecase.dart';
 import 'package:ai_operator_app/modules/products/domain/usecases/search_products_usecase.dart';
 import 'package:ai_operator_app/shared/ai/ai_functions_definitions_list.dart';
 import 'package:ai_operator_app/core/storage/app_preferences.dart';
@@ -77,7 +77,7 @@ class AppInitializer {
           SetNotificationsEnabledUseCase(userPreferencesRepository),
           GetMeasurementUnitUseCase(userPreferencesRepository),
           SetMeasurementUnitUseCase(userPreferencesRepository),
-          GetAllProductsUseCase(productsRepository),
+          GetProductsPageUseCase(productsRepository),
           SearchProductsUseCase(productsRepository),
           GetProductDetailsUseCase(productsRepository),
           GoRouterNavigationAction(appRouter),

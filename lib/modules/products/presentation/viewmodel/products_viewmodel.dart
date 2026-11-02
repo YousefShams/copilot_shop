@@ -1,48 +1,89 @@
-import 'package:ai_operator_app/core/domain/models/no_params.dart';
-import 'package:ai_operator_app/modules/products/domain/models/search_products_params.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/get_all_products_usecase.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/search_products_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/models/get_products_page_params.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_products_page_usecase.dart';
 import 'package:ai_operator_app/modules/products/presentation/viewmodel/products_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductsViewModel extends Cubit<ProductsState> {
-  ProductsViewModel({
-    required GetAllProductsUseCase getAllProducts,
-    required SearchProductsUseCase searchProducts,
-  }) : _getAllProducts = getAllProducts,
-       _searchProducts = searchProducts,
-       super(const ProductsState(isLoading: true)) {
+  ProductsViewModel({required GetProductsPageUseCase getProductsPage})
+    : _getProductsPage = getProductsPage,
+      super(const ProductsState(isLoading: true)) {
     loadProducts();
   }
 
-  final GetAllProductsUseCase _getAllProducts;
-  final SearchProductsUseCase _searchProducts;
+  final GetProductsPageUseCase _getProductsPage;
   int _requestId = 0;
 
-  Future<void> loadProducts() => _load('');
+  Future<void> loadProducts() => _fetchFirstPage('');
 
-  Future<void> searchProducts(String query) => _load(query);
+  Future<void> searchProducts(String query) => _fetchFirstPage(query);
 
-  Future<void> _load(String query) async {
-    if (isClosed) return;
+  Future<void> loadMore() async {
+    if (isClosed || state.isLoading || state.isLoadingMore || !state.hasMore) {
+      return;
+    }
+
     final requestId = ++_requestId;
+    emit(state.copyWith(isLoadingMore: true, clearFailure: true));
+
+    final result = await _getProductsPage.execute(
+      GetProductsPageParams(
+        query: state.query,
+        pageIndex: state.pageIndex + 1,
+      ),
+    );
+    if (isClosed || requestId != _requestId) return;
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoadingMore: false, failure: failure)),
+      (page) => emit(
+        state.copyWith(
+          products: [...state.products, ...page.items],
+          totalCount: page.totalCount,
+          pageIndex: page.pageIndex,
+          isLoadingMore: false,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _fetchFirstPage(String query) async {
+    if (isClosed) return;
+
+    final requestId = ++_requestId;
+    final queryChanged = query != state.query;
     emit(
-      ProductsState(products: state.products, query: query, isLoading: true),
+      ProductsState(
+        products: queryChanged ? const [] : state.products,
+        query: query,
+        totalCount: queryChanged ? 0 : state.totalCount,
+        pageIndex: 0,
+        isLoading: true,
+      ),
     );
 
-    final normalizedQuery = query.trim();
-    final result = normalizedQuery.isEmpty
-        ? await _getAllProducts.execute(const NoParams())
-        : await _searchProducts.execute(
-            SearchProductsParams(query: normalizedQuery),
-          );
+    final result = await _getProductsPage.execute(
+      GetProductsPageParams(query: query, pageIndex: 0),
+    );
     if (isClosed || requestId != _requestId) return;
 
     result.fold(
       (failure) => emit(
-        ProductsState(products: state.products, query: query, failure: failure),
+        ProductsState(
+          products: state.products,
+          query: query,
+          totalCount: state.totalCount,
+          pageIndex: state.pageIndex,
+          failure: failure,
+        ),
       ),
-      (products) => emit(ProductsState(products: products, query: query)),
+      (page) => emit(
+        ProductsState(
+          products: page.items,
+          query: query,
+          totalCount: page.totalCount,
+          pageIndex: page.pageIndex,
+        ),
+      ),
     );
   }
 

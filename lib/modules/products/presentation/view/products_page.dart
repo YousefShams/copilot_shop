@@ -1,7 +1,6 @@
 import 'package:ai_operator_app/core/initializer/app_initializer.dart';
 import 'package:ai_operator_app/core/navigation/app_routes.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/get_all_products_usecase.dart';
-import 'package:ai_operator_app/modules/products/domain/usecases/search_products_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_products_page_usecase.dart';
 import 'package:ai_operator_app/modules/products/presentation/view/components/products_catalog_header.dart';
 import 'package:ai_operator_app/modules/products/presentation/view/components/products_list.dart';
 import 'package:ai_operator_app/modules/products/presentation/view/components/products_search_field.dart';
@@ -23,8 +22,7 @@ class ProductsPage extends StatelessWidget {
     final repository = AppInitializer.productsRepository;
     return BlocProvider(
       create: (_) => ProductsViewModel(
-        getAllProducts: GetAllProductsUseCase(repository),
-        searchProducts: SearchProductsUseCase(repository),
+        getProductsPage: GetProductsPageUseCase(repository),
       ),
       child: BlocConsumer<ProductsViewModel, ProductsState>(
         listener: (context, state) {
@@ -73,6 +71,7 @@ class ProductsPage extends StatelessWidget {
                                 child: Text(
                                   AppStrings.productsCatalogCount(
                                     state.products.length,
+                                    state.totalCount,
                                   ),
                                   style: Theme.of(context).textTheme.labelLarge,
                                 ),
@@ -85,11 +84,9 @@ class ProductsPage extends StatelessWidget {
                       Expanded(
                         child: ProductsList(
                           state: state,
+                          onLoadMore: viewModel.loadMore,
                           onProductSelected: (productId) => context.push(
-                            AppRoutes.productDetails.replaceFirst(
-                              AppRoutes.productDetailsParameter,
-                              Uri.encodeComponent(productId),
-                            ),
+                            AppRoutes.productDetailsPath(productId),
                           ),
                         ),
                       ),

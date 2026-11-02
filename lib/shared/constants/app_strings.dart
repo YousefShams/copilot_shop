@@ -8,8 +8,13 @@ class AppStrings {
   static const String productsHeadline = 'Make room for good finds';
   static const String productsBody =
       'Thoughtful picks for work, home, and wherever you are headed.';
-  static String productsCatalogCount(int count) =>
-      count == 1 ? '1 product to explore' : '$count products to explore';
+  static String productsCatalogCount(int shown, int total) {
+    if (total == 0) return 'No products to explore';
+    if (shown >= total) {
+      return total == 1 ? '1 product to explore' : '$total products to explore';
+    }
+    return 'Showing $shown of $total products';
+  }
   static const String productDetailsTitle = 'Product details';
   static const String productPriceLabel = 'PRICE';
   static const String productDescriptionTitle = 'About this item';
