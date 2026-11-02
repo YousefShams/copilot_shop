@@ -25,6 +25,10 @@ abstract final class AppSizes {
   static const double appBarHeight = 56;
   static const double bottomNavHeight = 64;
   static const double maxContentWidth = 600;
+  static const double productCardMaxWidth = 200;
+  static const double productCardHeight = 220;
+  static const double productCardArtworkHeight = 96;
+  static const double productDetailsArtworkHeight = 200;
   static const double borderWidth = 1;
   static const double borderWidthThick = 2;
 }

@@ -7,8 +7,8 @@ import 'package:ai_operator_app/core/domain/models/unit.dart';
 import 'package:ai_operator_app/core/domain/models/navigate_params.dart';
 import 'package:go_router/go_router.dart';
 
-class NavigateUseCase implements AiExecutableAction<NavigateParams, Unit, NavigationFailure> {
-
+class NavigateUseCase
+    implements AiExecutableAction<NavigateParams, Unit, NavigationFailure> {
   NavigateUseCase(this._router);
 
   final GoRouter _router;
@@ -21,7 +21,9 @@ class NavigateUseCase implements AiExecutableAction<NavigateParams, Unit, Naviga
   @override
   Future<Either<NavigationFailure, Unit>> execute(NavigateParams input) async {
     await _completer?.future;
-    if(_completer?.isCompleted == true || _completer == null) _completer = Completer<void>();
+    if (_completer?.isCompleted == true || _completer == null) {
+      _completer = Completer<void>();
+    }
     try {
       if (input.pop) {
         _router.pop(input.popResult);
@@ -41,13 +43,11 @@ class NavigateUseCase implements AiExecutableAction<NavigateParams, Unit, Naviga
       }
       return const Right(Unit.unit);
     } catch (error, stackTrace) {
-      return Left(
-        NavigationFailure('Navigation failed', error, stackTrace),
-      );
+      return Left(NavigationFailure('Navigation failed', error, stackTrace));
     } finally {
       // Wait at least 2 seconds before navigating again
       Future.delayed(waitAtLeast, () {
-        if(_completer?.isCompleted != true) _completer?.complete();
+        if (_completer?.isCompleted != true) _completer?.complete();
       });
     }
   }
@@ -62,7 +62,10 @@ class NavigateUseCase implements AiExecutableAction<NavigateParams, Unit, Naviga
     final pathParameters = input.pathParameters;
     if (pathParameters != null) {
       for (final entry in pathParameters.entries) {
-        path = path.replaceAll(':${entry.key}', entry.value);
+        path = path.replaceAll(
+          ':${entry.key}',
+          Uri.encodeComponent(entry.value),
+        );
       }
     }
 

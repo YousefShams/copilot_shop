@@ -22,7 +22,6 @@ void main() {
     ai = _RecordingAIService();
     viewmodel = AgentViewmodel(
       sendAiRequestUsecase: SendAiRequestUsecase(aiService: ai),
-      router: router,
     );
   });
 

@@ -1,3 +1,4 @@
+import 'package:ai_operator_app/core/navigation/app_router.dart';
 import 'package:ai_operator_app/modules/agent/presentation/view/components/agent_chat_input.dart';
 import 'package:ai_operator_app/modules/agent/presentation/view/components/agent_chat_messages_list.dart';
 import 'package:ai_operator_app/modules/agent/presentation/viewmodel/agent_state.dart'
@@ -7,6 +8,7 @@ import 'package:ai_operator_app/shared/components/app_snackbar.dart';
 import 'package:ai_operator_app/shared/constants/app_strings.dart';
 import 'package:ai_operator_app/shared/theme/app_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app_copilot/flutter_app_copilot.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AgentPage extends StatelessWidget {
@@ -46,7 +48,7 @@ class AgentPage extends StatelessWidget {
                   ),
                 ),
                 AgentChatInput(
-                  onSend: (message) => context.read<AgentViewmodel>().sendMessage(message),
+                  onSend: (message) => context.read<AgentViewmodel>().sendMessage(message, appContext: appRouter.getRouterContext()),
                   isLoading: isLoading,
                 ),
               ],

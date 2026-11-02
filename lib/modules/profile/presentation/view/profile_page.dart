@@ -1,7 +1,13 @@
 import 'package:ai_operator_app/core/initializer/app_initializer.dart';
 import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_name_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_email_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_date_of_birth_usecase.dart';
 import 'package:ai_operator_app/modules/profile/domain/usecases/watch_profile_name_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/watch_profile_email_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/watch_profile_date_of_birth_usecase.dart';
 import 'package:ai_operator_app/modules/profile/presentation/view/components/profile_name_form.dart';
+import 'package:ai_operator_app/modules/profile/presentation/view/components/profile_email_form.dart';
+import 'package:ai_operator_app/modules/profile/presentation/view/components/profile_date_of_birth_form.dart';
 import 'package:ai_operator_app/modules/profile/presentation/viewmodel/profile_state.dart'
     show ProfileState, ProfileError, ProfileLoading;
 import 'package:ai_operator_app/modules/profile/presentation/viewmodel/profile_viewmodel.dart';
@@ -21,6 +27,10 @@ class ProfilePage extends StatelessWidget {
       create: (_) => ProfileViewModel(
         watchProfileName: WatchProfileNameUseCase(repository),
         setProfileName: SetProfileNameUseCase(repository),
+        watchProfileEmail: WatchProfileEmailUseCase(repository),
+        setProfileEmail: SetProfileEmailUseCase(repository),
+        watchProfileDateOfBirth: WatchProfileDateOfBirthUseCase(repository),
+        setProfileDateOfBirth: SetProfileDateOfBirthUseCase(repository),
       ),
       child: BlocConsumer<ProfileViewModel, ProfileState>(
         listener: (context, state) {
@@ -31,16 +41,30 @@ class ProfilePage extends StatelessWidget {
         builder: (context, state) {
           final isLoading = state is ProfileLoading;
           return Scaffold(
-            appBar: AppBar(
-              title: const Text(AppStrings.profileTitle),
-            ),
-            body: Padding(
-              padding: const EdgeInsets.all(AppSpacing.defaultHorizontalPadding),
-              child: ProfileNameForm(
-                savedName: state.name,
-                isLoading: isLoading,
-                onSave: (name) => context.read<ProfileViewModel>().setName(name),
+            appBar: AppBar(title: const Text(AppStrings.profileTitle)),
+            body: ListView(
+              padding: const EdgeInsets.all(
+                AppSpacing.defaultHorizontalPadding,
               ),
+              children: [
+                ProfileNameForm(
+                  savedName: state.name,
+                  isLoading: isLoading,
+                  onSave: context.read<ProfileViewModel>().setName,
+                ),
+                SizedBox(height: AppSpacing.lg),
+                ProfileEmailForm(
+                  savedEmail: state.email,
+                  isLoading: isLoading,
+                  onSave: context.read<ProfileViewModel>().setEmail,
+                ),
+                SizedBox(height: AppSpacing.lg),
+                ProfileDateOfBirthForm(
+                  dateOfBirth: state.dateOfBirth,
+                  isLoading: isLoading,
+                  onSave: context.read<ProfileViewModel>().setDateOfBirth,
+                ),
+              ],
             ),
           );
         },

@@ -48,6 +48,15 @@ calls `currentStack()` and `routeTree()` to include their evaluated values.
   copy of navigation state.
 - Pass the complete conversation once. Keep validation and request copying in
   the package, and keep chat storage and presentation state in the app.
+- App actions are declared in `shared/ai/ai_functions_definitions_list.dart`,
+  dispatched by `core/action_handler/ai_action_handler_impl.dart`, and
+  registered by `core/initializer/app_initializer.dart`. Product actions expose
+  the hardcoded catalog through `getAllProducts`, `searchProducts`, and
+  `getProductDetails`; AI navigation can open the `/products` tab. Profile and
+  settings actions also expose get/set functions for email, date of birth,
+  notification preference, and measurement unit. Navigation functions accept
+  dynamic `pathParameters`, so the AI can push routes such as
+  `/products/:productId` with a product ID from the catalog.
 
 ## Testing
 

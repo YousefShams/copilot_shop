@@ -1,6 +1,7 @@
 import 'package:ai_operator_app/modules/agent/presentation/viewmodel/agent_state.dart'
     show AgentState, AgentLoading;
-import 'package:ai_operator_app/modules/agent/presentation/viewmodel/agent_viewmodel.dart' show AgentViewmodel;
+import 'package:ai_operator_app/modules/agent/presentation/viewmodel/agent_viewmodel.dart'
+    show AgentViewmodel;
 import 'package:ai_operator_app/modules/main/presentation/view/components/main_agent_floating_button.dart';
 import 'package:ai_operator_app/modules/main/presentation/view/components/main_agent_result_snackbar.dart';
 import 'package:ai_operator_app/shared/constants/app_strings.dart';
@@ -10,10 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainPage extends StatelessWidget {
-  const MainPage({
-    required this.navigationShell,
-    super.key,
-  });
+  const MainPage({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
@@ -57,6 +55,11 @@ class MainPage extends StatelessWidget {
               icon: Icon(Icons.settings_outlined),
               selectedIcon: Icon(Icons.settings),
               label: AppStrings.settingsTitle,
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.storefront_outlined),
+              selectedIcon: Icon(Icons.storefront),
+              label: AppStrings.productsTitle,
             ),
           ],
         ),

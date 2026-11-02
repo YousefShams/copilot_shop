@@ -4,11 +4,28 @@ import 'package:ai_operator_app/core/domain/models/navigate_params.dart';
 import 'package:ai_operator_app/core/domain/models/no_params.dart';
 import 'package:ai_operator_app/core/domain/usecases/navigate_usecase.dart';
 import 'package:ai_operator_app/modules/profile/domain/models/set_profile_name_params.dart';
+import 'package:ai_operator_app/modules/profile/domain/models/set_profile_email_params.dart';
+import 'package:ai_operator_app/modules/profile/domain/models/set_profile_date_of_birth_params.dart';
 import 'package:ai_operator_app/modules/profile/domain/usecases/get_profile_name_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/get_profile_email_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/get_profile_date_of_birth_usecase.dart';
 import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_name_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_email_usecase.dart';
+import 'package:ai_operator_app/modules/profile/domain/usecases/set_profile_date_of_birth_usecase.dart';
 import 'package:ai_operator_app/modules/settings/domain/models/set_dark_mode_params.dart';
+import 'package:ai_operator_app/modules/settings/domain/models/set_measurement_unit_params.dart';
+import 'package:ai_operator_app/modules/settings/domain/models/set_notifications_enabled_params.dart';
 import 'package:ai_operator_app/modules/settings/domain/usecases/get_dark_mode_usecase.dart';
+import 'package:ai_operator_app/modules/settings/domain/usecases/get_measurement_unit_usecase.dart';
+import 'package:ai_operator_app/modules/settings/domain/usecases/get_notifications_enabled_usecase.dart';
 import 'package:ai_operator_app/modules/settings/domain/usecases/set_dark_mode_usecase.dart';
+import 'package:ai_operator_app/modules/settings/domain/usecases/set_measurement_unit_usecase.dart';
+import 'package:ai_operator_app/modules/settings/domain/usecases/set_notifications_enabled_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/models/get_product_details_params.dart';
+import 'package:ai_operator_app/modules/products/domain/models/search_products_params.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_all_products_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/get_product_details_usecase.dart';
+import 'package:ai_operator_app/modules/products/domain/usecases/search_products_usecase.dart';
 import 'package:ai_operator_app/shared/ai/ai_functions_definitions_list.dart';
 
 /// Maps each [AIFunctionName] to its use case and builds that use case's input
@@ -21,7 +38,11 @@ class AiActionHandlerImpl extends AiActionHandler {
 
   @override
   Future<Either<Error, String>> handle(FunctionCallResponse response) async {
-    if(kDebugMode) debugPrint('[AiActionHandlerImpl] ${DateTime.now().toIso8601String()} handle: FunctionCallResponse(functionName: ${response.functionName}, functionArgs: ${response.functionArgs})');
+    if (kDebugMode) {
+      debugPrint(
+        '[AiActionHandlerImpl] ${DateTime.now().toIso8601String()} handle: FunctionCallResponse(functionName: ${response.functionName}, functionArgs: ${response.functionArgs})',
+      );
+    }
     final function = AIFunctionName.tryParse(response.functionName);
     if (function == null) {
       return Left(StateError('Unknown function: ${response.functionName}'));
@@ -39,6 +60,22 @@ class AiActionHandlerImpl extends AiActionHandler {
           _action<SetProfileNameUseCase>(),
           SetProfileNameParams.fromJson(args),
         ),
+        AIFunctionName.getProfileEmail => _run(
+          _action<GetProfileEmailUseCase>(),
+          const NoParams(),
+        ),
+        AIFunctionName.setProfileEmail => _run(
+          _action<SetProfileEmailUseCase>(),
+          SetProfileEmailParams.fromJson(args),
+        ),
+        AIFunctionName.getProfileDateOfBirth => _run(
+          _action<GetProfileDateOfBirthUseCase>(),
+          const NoParams(),
+        ),
+        AIFunctionName.setProfileDateOfBirth => _run(
+          _action<SetProfileDateOfBirthUseCase>(),
+          SetProfileDateOfBirthParams.fromJson(args),
+        ),
         AIFunctionName.getDarkMode => _run(
           _action<GetDarkModeUseCase>(),
           const NoParams(),
@@ -46,6 +83,34 @@ class AiActionHandlerImpl extends AiActionHandler {
         AIFunctionName.setDarkMode => _run(
           _action<SetDarkModeUseCase>(),
           SetDarkModeParams.fromJson(args),
+        ),
+        AIFunctionName.getNotificationsEnabled => _run(
+          _action<GetNotificationsEnabledUseCase>(),
+          const NoParams(),
+        ),
+        AIFunctionName.setNotificationsEnabled => _run(
+          _action<SetNotificationsEnabledUseCase>(),
+          SetNotificationsEnabledParams.fromJson(args),
+        ),
+        AIFunctionName.getMeasurementUnit => _run(
+          _action<GetMeasurementUnitUseCase>(),
+          const NoParams(),
+        ),
+        AIFunctionName.setMeasurementUnit => _run(
+          _action<SetMeasurementUnitUseCase>(),
+          SetMeasurementUnitParams.fromJson(args),
+        ),
+        AIFunctionName.getAllProducts => _run(
+          _action<GetAllProductsUseCase>(),
+          const NoParams(),
+        ),
+        AIFunctionName.searchProducts => _run(
+          _action<SearchProductsUseCase>(),
+          SearchProductsParams.fromJson(args),
+        ),
+        AIFunctionName.getProductDetails => _run(
+          _action<GetProductDetailsUseCase>(),
+          GetProductDetailsParams.fromJson(args),
         ),
         AIFunctionName.navigateGo => _run(
           _action<NavigateUseCase>(),
@@ -67,7 +132,9 @@ class AiActionHandlerImpl extends AiActionHandler {
     } catch (error) {
       // Model arguments are untrusted. Report bad ones back so the model can
       // retry; anything else (like a missing registration) is a bug.
-      if (error is TypeError || error is FormatException || error is AssertionError) {
+      if (error is TypeError ||
+          error is FormatException ||
+          error is AssertionError) {
         return Left(
           StateError('Invalid arguments for ${response.functionName}: $error'),
         );
@@ -86,7 +153,8 @@ class AiActionHandlerImpl extends AiActionHandler {
   }
 
   Future<Either<Error, String>> _run<Input>(
-    AiExecutableAction<Input, Object?, Error> action, Input input,
+    AiExecutableAction<Input, Object?, Error> action,
+    Input input,
   ) async {
     final result = await action.execute(input);
 
