@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Connect the app to the `flutter_ai_operator` package. Provider implementations
-live in `packages/flutter_ai_operator`. See the
+Connect the app to the `flutter_app_copilot` package. Provider implementations
+live in `packages/flutter_app_copilot`. See the
 [provider architecture](../../../documentation/features/ai-providers.md) for
 the shared contract and failure types.
 
@@ -69,7 +69,7 @@ steps of a request in which the model navigates.
 
 ## Testing
 
-Run `flutter test --no-pub` from `packages/flutter_ai_operator` for provider
+Run `flutter test --no-pub` from `packages/flutter_app_copilot` for provider
 contract tests. Run the same command from the app root for application tests,
 including `test/modules/agent/agent_viewmodel_test.dart`. The package's
-[README](../../../packages/flutter_ai_operator/README.md) documents the public API.
+[README](../../../packages/flutter_app_copilot/README.md) documents the public API.

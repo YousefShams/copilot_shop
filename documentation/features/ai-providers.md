@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The `flutter_ai_operator` package supports Gemini, OpenAI, and Claude behind the
+The `flutter_app_copilot` package supports Gemini, OpenAI, and Claude behind the
 `AIService` contract. It owns provider adapters and tool-call mapping; the app
 chooses a provider and owns API keys and conversation state.
 The caller supplies the provider, API key, model override, configuration, and
@@ -40,7 +40,7 @@ final service = AIServiceFactory.create(
   inputs come from the caller; its output is an `AIService` consumed by an
   application use case. It is runtime wiring.
 - `prepareChatMessages()` — shared request preparation in
-  `packages/flutter_ai_operator/lib/src/helpers/prepare_chat_messages.dart`.
+  `packages/flutter_app_copilot/lib/src/helpers/prepare_chat_messages.dart`.
   It validates caller-owned messages, takes an immutable request snapshot, and
   adds optional context to the copied final user message. Its output is consumed
   only by the three provider adapters. It owns no conversation, storage, or UI
@@ -62,7 +62,7 @@ final service = AIServiceFactory.create(
   returns `null` for a non-object body. It does not know request or response
   shapes. Used by OpenAI and Claude only.
 - `AIProviderFailure`
-  (`packages/flutter_ai_operator/lib/src/failures/ai_provider_failure.dart`) —
+  (`packages/flutter_app_copilot/lib/src/failures/ai_provider_failure.dart`) —
   base failure with `code` (int), `reason` (stable string such as
   `TOO_MANY_CALLS`) and an optional `message` (human detail, set only when
   there is some; do not branch on it). It is runtime-only. Request preparation
@@ -166,7 +166,7 @@ provider payload preparation remain in the package.
 
 ## Important Files
 
-Under `packages/flutter_ai_operator/lib/src/`:
+Under `packages/flutter_app_copilot/lib/src/`:
 
 - `interfaces/ai_service.dart` — public complete-conversation send contract.
 - `helpers/prepare_chat_messages.dart` — validation, snapshots, and request context.
@@ -219,7 +219,7 @@ IDs](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versi
 
 ## Testing
 
-- Run `flutter test --no-pub` from `packages/flutter_ai_operator` for package
+- Run `flutter test --no-pub` from `packages/flutter_app_copilot` for package
   tests. Run `flutter test --no-pub` from the app root for application tests.
 - The shared provider contract covers invalid lists rejected before requests,
   chronological order without duplicates, context only on a final request copy,

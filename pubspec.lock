@@ -129,7 +129,7 @@ packages:
   flutter_app_copilot:
     dependency: "direct main"
     description:
-      path: "../flutter_ai_operator"
+      path: "../flutter_app_copilot"
       relative: true
     source: path
     version: "0.3.0"

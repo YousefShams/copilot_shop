@@ -2,7 +2,7 @@
 
 A Flutter example app that lets you operate it by chatting with an AI.
 
-Built on [flutter_app_copilot](https://github.com/YousefShams/flutter_ai_operator), this app shows how an assistant can read and change app state, search data and navigate between screens from plain-language requests such as "turn on dark mode", "change my name to Maya" or "find me a coffee mug".
+Built on [flutter_app_copilot](https://github.com/YousefShams/flutter_app_copilot), this app shows how an assistant can read and change app state, search data and navigate between screens from plain-language requests such as "turn on dark mode", "change my name to Maya" or "find me a coffee mug".
 
 ## Features
 
@@ -18,7 +18,7 @@ Built on [flutter_app_copilot](https://github.com/YousefShams/flutter_ai_operato
 | Area | Choice |
 | --- | --- |
 | Framework | Flutter (Dart `^3.10.9`) |
-| AI integration | [`flutter_app_copilot`](https://github.com/YousefShams/flutter_ai_operator) |
+| AI integration | [`flutter_app_copilot`](https://github.com/YousefShams/flutter_app_copilot) |
 | State management | `flutter_bloc` (Cubits) |
 | Navigation | `go_router` (bottom navigation via `StatefulShellRoute`) |
 | Networking and errors | `dio`, `either_dart` |
@@ -52,10 +52,10 @@ documentation/               Feature and integration guides
 
 ## Getting started
 
-This app depends on the `flutter_app_copilot` package through a local path (`../flutter_ai_operator`), so clone both repositories side by side:
+This app depends on the `flutter_app_copilot` package through a local path (`../flutter_app_copilot`), so clone both repositories side by side:
 
 ```sh
-git clone https://github.com/YousefShams/flutter_ai_operator.git
+git clone https://github.com/YousefShams/flutter_app_copilot.git
 git clone https://github.com/YousefShams/ai_operator_app.git
 cd ai_operator_app
 flutter pub get

@@ -41,7 +41,7 @@ dependencies:
   either_dart: ^1.0.0
   flutter_markdown_plus: ^1.0.12
   flutter_app_copilot:
-    path: ../flutter_ai_operator
+    path: ../flutter_app_copilot
   speech_to_text: ^7.4.0
   permission_handler: ^13.0.2
 
