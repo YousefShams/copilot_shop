@@ -8,7 +8,7 @@ live in `packages/flutter_ai_operator`. See the
 the shared contract and failure types.
 
 For a beginner walkthrough of extracting this code and publishing it, see
-[the Flutter package guide](../../../Documentation/ai-package-guide.md).
+[the Flutter package guide](../../../documentation/ai-package-guide.md).
 
 ## Entry Points
 
