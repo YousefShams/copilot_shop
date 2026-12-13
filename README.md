@@ -1,4 +1,4 @@
-# ai_operator_app
+# Copilot Shop
 
 A Flutter example app that lets you operate it by chatting with an AI.
 
@@ -56,8 +56,8 @@ This app depends on the `flutter_app_copilot` package through a local path (`../
 
 ```sh
 git clone https://github.com/YousefShams/flutter_app_copilot.git
-git clone https://github.com/YousefShams/ai_operator_app.git
-cd ai_operator_app
+git clone https://github.com/YousefShams/copilot_shop.git
+cd copilot_shop
 flutter pub get
 ```
 
